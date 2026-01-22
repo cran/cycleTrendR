@@ -1,0 +1,11 @@
+c23cbfa75f96be3e7fcceec19b0b686a *DESCRIPTION
+7de34f9a715f1a620a63c7e5ef011bde *NAMESPACE
+8bf4a4d929c6c24ac036c0ccbd3b11e3 *NEWS.md
+68a72e4aeab00b8e327c20b114dc143a *R/adaptive_cycle_trend_analysis.r
+61dcc8d4fca807fa47adff27e4f9723e *R/globals.R
+88e60a0495abcfe63fb98aa950935b2c *build/vignette.rds
+0840b505589414f17fbe24a14c215ca1 *inst/doc/cycleTrendR-overview.R
+a68d4e0974785396b55b37ae3b70cc68 *inst/doc/cycleTrendR-overview.Rmd
+ae1e82e2306f7ba2d6a22858762f30a5 *inst/doc/cycleTrendR-overview.html
+72d0e045f6fc7d2817032dc4927c9ab0 *man/adaptive_cycle_trend_analysis.Rd
+a68d4e0974785396b55b37ae3b70cc68 *vignettes/cycleTrendR-overview.Rmd
