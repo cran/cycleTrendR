@@ -2,11 +2,12 @@
 % Please edit documentation in R/adaptive_cycle_trend_analysis.r
 \name{adaptive_cycle_trend_analysis}
 \alias{adaptive_cycle_trend_analysis}
-\title{Adaptive Trend and Cycle Analysis for Time Series}
+\title{Adaptive Trend and Cycle Analysis for Time Series (universal version)}
 \usage{
 adaptive_cycle_trend_analysis(
   signal,
   dates,
+  dates_type = c("date", "posix", "numeric"),
   normalize = FALSE,
   trendmethod = c("loess", "gam"),
   usefourier = FALSE,
@@ -45,11 +46,13 @@ adaptive_cycle_trend_analysis(
 \arguments{
 \item{signal}{Numeric vector of observed values.}
 
-\item{dates}{Date vector of the same length as \code{signal}.}
+\item{dates}{Vector of time indices (Date, POSIXct, or numeric).}
+
+\item{dates_type}{"date", "posix", or "numeric".}
 
 \item{normalize}{Logical; if TRUE, Z score normalization is applied.}
 
-\item{trendmethod}{Character; \code{"loess"} or \code{"gam"}.}
+\item{trendmethod}{"loess" or "gam".}
 
 \item{usefourier}{Logical; whether to include Fourier harmonics.}
 
@@ -57,17 +60,17 @@ adaptive_cycle_trend_analysis(
 
 \item{auto_fourier_select}{Logical; if TRUE, selects K via AICc/BIC.}
 
-\item{fourier_selection_criterion}{\code{"AICc"} or \code{"BIC"}.}
+\item{fourier_selection_criterion}{"AICc" or "BIC".}
 
 \item{fourierK_max}{Maximum K to consider during selection.}
 
-\item{cimethod}{\code{"model"}, \code{"bootstrapiid"}, or \code{"bootstrapmbb"}.}
+\item{cimethod}{"model", "bootstrapiid", or "bootstrapmbb".}
 
 \item{nboot}{Number of bootstrap samples.}
 
 \item{blocksize}{Block size for MBB bootstrap.}
 
-\item{seasonalfrequency}{Seasonal frequency for STL (regular sampling).}
+\item{seasonalfrequency}{Seasonal frequency for STL (only for dates_type="date").}
 
 \item{stlrobust}{Logical; robust STL decomposition.}
 
@@ -77,7 +80,7 @@ adaptive_cycle_trend_analysis(
 
 \item{lagmax}{Maximum lag for ACF and Ljung Box tests.}
 
-\item{loess_span_mode}{\code{"auto_aicc"}, \code{"auto_gcv"}, \code{"cv"}, \code{"fixed"}.}
+\item{loess_span_mode}{"auto_aicc", "auto_gcv", "cv", "fixed".}
 
 \item{loess_span_fixed}{Numeric; fixed LOESS span.}
 
@@ -85,7 +88,7 @@ adaptive_cycle_trend_analysis(
 
 \item{loess_cv_k}{Number of folds for blocked CV.}
 
-\item{blocklength_mode}{\code{"auto_pwsd"}, \code{"heuristic"}, \code{"fixed"}.}
+\item{blocklength_mode}{"auto_pwsd", "heuristic", "fixed".}
 
 \item{blocklength_fixed}{Fixed block length.}
 
@@ -97,52 +100,43 @@ adaptive_cycle_trend_analysis(
 
 \item{group_values}{Optional vector to attach as grouping variable.}
 
-\item{random_effect}{Optional random effects list for \code{mgcv::gamm}.}
+\item{random_effect}{Optional random effects list for mgcv::gamm.}
 
-\item{cor_struct}{\code{"none"}, \code{"ar1"}, \code{"arma"}.}
+\item{cor_struct}{"none", "ar1", "arma".}
 
 \item{arma_p, arma_q}{ARMA orders.}
 
 \item{forecast_holdout_h}{Holdout horizon for forecasting.}
 
-\item{forecast_origin_mode}{\code{"expanding"} or \code{"sliding"}.}
+\item{forecast_origin_mode}{"expanding" or "sliding".}
 
 \item{train_window}{Training window for sliding origin.}
 
 \item{forecast_lock_K}{Logical; lock Fourier K across origins.}
 }
 \value{
-A list containing:
+A list with:
 \itemize{
-\item Trend estimates
-\item Confidence intervals
-\item Residuals and diagnostics
-\item Fourier selection results
-\item Change-point locations
-\item Spectral analysis
-\item Forecast results (if enabled)
-\item ggplot2 objects for visualization
+\item Data (with PlotDate, timenum, Trend, CI, Outlier)
+\item Trend
+\item CI (lower, upper)
+\item Residuals
+\item Fourier (K)
+\item ChangePoints (in PlotDate scale)
+\item Spectrum
+\item Plot (Trend, Spectrum)
 }
 }
 \description{
 Performs adaptive trend estimation, cycle detection, Fourier harmonic
 selection, bootstrap confidence intervals, change points detection, and
 rolling-origin forecasting. Supports LOESS, GAM, and GAMM models, and
-automatically handles irregular sampling using the Lomb–Scargle periodogram.
+handles irregular sampling using the Lomb-Scargle periodogram.
+
+Works with:
+\itemize{
+\item dates_type = "date"   : Date (daily/weekly/monthly data)
+\item dates_type = "posix"  : POSIXct (sub-daily, wearable, EEG, sensors)
+\item dates_type = "numeric": numeric time (spike trains, simulations)
 }
-\examples{
-set.seed(1)
-
-dates <- as.Date("2020-01-01") + 1:50
-signal <- sin(2*pi*(1:50)/10) + rnorm(50, 0, 0.1)
-
-res <- adaptive_cycle_trend_analysis(
-  signal = signal,
-  dates = dates,
-  trendmethod = "loess",
-  usefourier = FALSE
-)
-
-plot(res$Plot$Trend)
-
 }
